@@ -1,0 +1,3 @@
+/home/pablo/Bureau/Files_Manager/CMakeFiles/FilesManager.dir
+/home/pablo/Bureau/Files_Manager/CMakeFiles/edit_cache.dir
+/home/pablo/Bureau/Files_Manager/CMakeFiles/rebuild_cache.dir
