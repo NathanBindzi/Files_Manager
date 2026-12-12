@@ -21,6 +21,7 @@ make
 
 
 *** Architecture ***
+```bash
  - FilesManager
     |_ include/             les fihciers d'entete (headers *.h)
         |_ classify.h 
@@ -39,4 +40,5 @@ make
     |_ CMakeLists.txt           fichier de build
     |_ README.md                fichier readme
     |_ ToDo.md                  Team instructions
+```
    
