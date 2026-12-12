@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/pablo/Bureau/Files_Manager
+CMAKE_SOURCE_DIR = /home/pablo/Documents/Files_Manager/Files_Manager
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/pablo/Bureau/Files_Manager
+CMAKE_BINARY_DIR = /home/pablo/Documents/Files_Manager/Files_Manager
 
 # Include any dependencies generated for this target.
 include CMakeFiles/FilesManager.dir/depend.make
@@ -72,128 +72,128 @@ include CMakeFiles/FilesManager.dir/flags.make
 CMakeFiles/FilesManager.dir/src/main.c.o: CMakeFiles/FilesManager.dir/flags.make
 CMakeFiles/FilesManager.dir/src/main.c.o: src/main.c
 CMakeFiles/FilesManager.dir/src/main.c.o: CMakeFiles/FilesManager.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/pablo/Bureau/Files_Manager/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object CMakeFiles/FilesManager.dir/src/main.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/FilesManager.dir/src/main.c.o -MF CMakeFiles/FilesManager.dir/src/main.c.o.d -o CMakeFiles/FilesManager.dir/src/main.c.o -c /home/pablo/Bureau/Files_Manager/src/main.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/pablo/Documents/Files_Manager/Files_Manager/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object CMakeFiles/FilesManager.dir/src/main.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/FilesManager.dir/src/main.c.o -MF CMakeFiles/FilesManager.dir/src/main.c.o.d -o CMakeFiles/FilesManager.dir/src/main.c.o -c /home/pablo/Documents/Files_Manager/Files_Manager/src/main.c
 
 CMakeFiles/FilesManager.dir/src/main.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/FilesManager.dir/src/main.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/pablo/Bureau/Files_Manager/src/main.c > CMakeFiles/FilesManager.dir/src/main.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/pablo/Documents/Files_Manager/Files_Manager/src/main.c > CMakeFiles/FilesManager.dir/src/main.c.i
 
 CMakeFiles/FilesManager.dir/src/main.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/FilesManager.dir/src/main.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/pablo/Bureau/Files_Manager/src/main.c -o CMakeFiles/FilesManager.dir/src/main.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/pablo/Documents/Files_Manager/Files_Manager/src/main.c -o CMakeFiles/FilesManager.dir/src/main.c.s
 
 CMakeFiles/FilesManager.dir/src/cli.c.o: CMakeFiles/FilesManager.dir/flags.make
 CMakeFiles/FilesManager.dir/src/cli.c.o: src/cli.c
 CMakeFiles/FilesManager.dir/src/cli.c.o: CMakeFiles/FilesManager.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/pablo/Bureau/Files_Manager/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object CMakeFiles/FilesManager.dir/src/cli.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/FilesManager.dir/src/cli.c.o -MF CMakeFiles/FilesManager.dir/src/cli.c.o.d -o CMakeFiles/FilesManager.dir/src/cli.c.o -c /home/pablo/Bureau/Files_Manager/src/cli.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/pablo/Documents/Files_Manager/Files_Manager/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object CMakeFiles/FilesManager.dir/src/cli.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/FilesManager.dir/src/cli.c.o -MF CMakeFiles/FilesManager.dir/src/cli.c.o.d -o CMakeFiles/FilesManager.dir/src/cli.c.o -c /home/pablo/Documents/Files_Manager/Files_Manager/src/cli.c
 
 CMakeFiles/FilesManager.dir/src/cli.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/FilesManager.dir/src/cli.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/pablo/Bureau/Files_Manager/src/cli.c > CMakeFiles/FilesManager.dir/src/cli.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/pablo/Documents/Files_Manager/Files_Manager/src/cli.c > CMakeFiles/FilesManager.dir/src/cli.c.i
 
 CMakeFiles/FilesManager.dir/src/cli.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/FilesManager.dir/src/cli.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/pablo/Bureau/Files_Manager/src/cli.c -o CMakeFiles/FilesManager.dir/src/cli.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/pablo/Documents/Files_Manager/Files_Manager/src/cli.c -o CMakeFiles/FilesManager.dir/src/cli.c.s
 
 CMakeFiles/FilesManager.dir/src/file_ops.c.o: CMakeFiles/FilesManager.dir/flags.make
 CMakeFiles/FilesManager.dir/src/file_ops.c.o: src/file_ops.c
 CMakeFiles/FilesManager.dir/src/file_ops.c.o: CMakeFiles/FilesManager.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/pablo/Bureau/Files_Manager/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object CMakeFiles/FilesManager.dir/src/file_ops.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/FilesManager.dir/src/file_ops.c.o -MF CMakeFiles/FilesManager.dir/src/file_ops.c.o.d -o CMakeFiles/FilesManager.dir/src/file_ops.c.o -c /home/pablo/Bureau/Files_Manager/src/file_ops.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/pablo/Documents/Files_Manager/Files_Manager/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object CMakeFiles/FilesManager.dir/src/file_ops.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/FilesManager.dir/src/file_ops.c.o -MF CMakeFiles/FilesManager.dir/src/file_ops.c.o.d -o CMakeFiles/FilesManager.dir/src/file_ops.c.o -c /home/pablo/Documents/Files_Manager/Files_Manager/src/file_ops.c
 
 CMakeFiles/FilesManager.dir/src/file_ops.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/FilesManager.dir/src/file_ops.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/pablo/Bureau/Files_Manager/src/file_ops.c > CMakeFiles/FilesManager.dir/src/file_ops.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/pablo/Documents/Files_Manager/Files_Manager/src/file_ops.c > CMakeFiles/FilesManager.dir/src/file_ops.c.i
 
 CMakeFiles/FilesManager.dir/src/file_ops.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/FilesManager.dir/src/file_ops.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/pablo/Bureau/Files_Manager/src/file_ops.c -o CMakeFiles/FilesManager.dir/src/file_ops.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/pablo/Documents/Files_Manager/Files_Manager/src/file_ops.c -o CMakeFiles/FilesManager.dir/src/file_ops.c.s
 
 CMakeFiles/FilesManager.dir/src/fs_scan.c.o: CMakeFiles/FilesManager.dir/flags.make
 CMakeFiles/FilesManager.dir/src/fs_scan.c.o: src/fs_scan.c
 CMakeFiles/FilesManager.dir/src/fs_scan.c.o: CMakeFiles/FilesManager.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/pablo/Bureau/Files_Manager/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building C object CMakeFiles/FilesManager.dir/src/fs_scan.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/FilesManager.dir/src/fs_scan.c.o -MF CMakeFiles/FilesManager.dir/src/fs_scan.c.o.d -o CMakeFiles/FilesManager.dir/src/fs_scan.c.o -c /home/pablo/Bureau/Files_Manager/src/fs_scan.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/pablo/Documents/Files_Manager/Files_Manager/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building C object CMakeFiles/FilesManager.dir/src/fs_scan.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/FilesManager.dir/src/fs_scan.c.o -MF CMakeFiles/FilesManager.dir/src/fs_scan.c.o.d -o CMakeFiles/FilesManager.dir/src/fs_scan.c.o -c /home/pablo/Documents/Files_Manager/Files_Manager/src/fs_scan.c
 
 CMakeFiles/FilesManager.dir/src/fs_scan.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/FilesManager.dir/src/fs_scan.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/pablo/Bureau/Files_Manager/src/fs_scan.c > CMakeFiles/FilesManager.dir/src/fs_scan.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/pablo/Documents/Files_Manager/Files_Manager/src/fs_scan.c > CMakeFiles/FilesManager.dir/src/fs_scan.c.i
 
 CMakeFiles/FilesManager.dir/src/fs_scan.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/FilesManager.dir/src/fs_scan.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/pablo/Bureau/Files_Manager/src/fs_scan.c -o CMakeFiles/FilesManager.dir/src/fs_scan.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/pablo/Documents/Files_Manager/Files_Manager/src/fs_scan.c -o CMakeFiles/FilesManager.dir/src/fs_scan.c.s
 
 CMakeFiles/FilesManager.dir/src/logger.c.o: CMakeFiles/FilesManager.dir/flags.make
 CMakeFiles/FilesManager.dir/src/logger.c.o: src/logger.c
 CMakeFiles/FilesManager.dir/src/logger.c.o: CMakeFiles/FilesManager.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/pablo/Bureau/Files_Manager/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object CMakeFiles/FilesManager.dir/src/logger.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/FilesManager.dir/src/logger.c.o -MF CMakeFiles/FilesManager.dir/src/logger.c.o.d -o CMakeFiles/FilesManager.dir/src/logger.c.o -c /home/pablo/Bureau/Files_Manager/src/logger.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/pablo/Documents/Files_Manager/Files_Manager/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object CMakeFiles/FilesManager.dir/src/logger.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/FilesManager.dir/src/logger.c.o -MF CMakeFiles/FilesManager.dir/src/logger.c.o.d -o CMakeFiles/FilesManager.dir/src/logger.c.o -c /home/pablo/Documents/Files_Manager/Files_Manager/src/logger.c
 
 CMakeFiles/FilesManager.dir/src/logger.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/FilesManager.dir/src/logger.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/pablo/Bureau/Files_Manager/src/logger.c > CMakeFiles/FilesManager.dir/src/logger.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/pablo/Documents/Files_Manager/Files_Manager/src/logger.c > CMakeFiles/FilesManager.dir/src/logger.c.i
 
 CMakeFiles/FilesManager.dir/src/logger.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/FilesManager.dir/src/logger.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/pablo/Bureau/Files_Manager/src/logger.c -o CMakeFiles/FilesManager.dir/src/logger.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/pablo/Documents/Files_Manager/Files_Manager/src/logger.c -o CMakeFiles/FilesManager.dir/src/logger.c.s
 
 CMakeFiles/FilesManager.dir/src/platform_posix.c.o: CMakeFiles/FilesManager.dir/flags.make
 CMakeFiles/FilesManager.dir/src/platform_posix.c.o: src/platform_posix.c
 CMakeFiles/FilesManager.dir/src/platform_posix.c.o: CMakeFiles/FilesManager.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/pablo/Bureau/Files_Manager/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building C object CMakeFiles/FilesManager.dir/src/platform_posix.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/FilesManager.dir/src/platform_posix.c.o -MF CMakeFiles/FilesManager.dir/src/platform_posix.c.o.d -o CMakeFiles/FilesManager.dir/src/platform_posix.c.o -c /home/pablo/Bureau/Files_Manager/src/platform_posix.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/pablo/Documents/Files_Manager/Files_Manager/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building C object CMakeFiles/FilesManager.dir/src/platform_posix.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/FilesManager.dir/src/platform_posix.c.o -MF CMakeFiles/FilesManager.dir/src/platform_posix.c.o.d -o CMakeFiles/FilesManager.dir/src/platform_posix.c.o -c /home/pablo/Documents/Files_Manager/Files_Manager/src/platform_posix.c
 
 CMakeFiles/FilesManager.dir/src/platform_posix.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/FilesManager.dir/src/platform_posix.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/pablo/Bureau/Files_Manager/src/platform_posix.c > CMakeFiles/FilesManager.dir/src/platform_posix.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/pablo/Documents/Files_Manager/Files_Manager/src/platform_posix.c > CMakeFiles/FilesManager.dir/src/platform_posix.c.i
 
 CMakeFiles/FilesManager.dir/src/platform_posix.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/FilesManager.dir/src/platform_posix.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/pablo/Bureau/Files_Manager/src/platform_posix.c -o CMakeFiles/FilesManager.dir/src/platform_posix.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/pablo/Documents/Files_Manager/Files_Manager/src/platform_posix.c -o CMakeFiles/FilesManager.dir/src/platform_posix.c.s
 
 CMakeFiles/FilesManager.dir/src/platform_win.c.o: CMakeFiles/FilesManager.dir/flags.make
 CMakeFiles/FilesManager.dir/src/platform_win.c.o: src/platform_win.c
 CMakeFiles/FilesManager.dir/src/platform_win.c.o: CMakeFiles/FilesManager.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/pablo/Bureau/Files_Manager/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building C object CMakeFiles/FilesManager.dir/src/platform_win.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/FilesManager.dir/src/platform_win.c.o -MF CMakeFiles/FilesManager.dir/src/platform_win.c.o.d -o CMakeFiles/FilesManager.dir/src/platform_win.c.o -c /home/pablo/Bureau/Files_Manager/src/platform_win.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/pablo/Documents/Files_Manager/Files_Manager/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building C object CMakeFiles/FilesManager.dir/src/platform_win.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/FilesManager.dir/src/platform_win.c.o -MF CMakeFiles/FilesManager.dir/src/platform_win.c.o.d -o CMakeFiles/FilesManager.dir/src/platform_win.c.o -c /home/pablo/Documents/Files_Manager/Files_Manager/src/platform_win.c
 
 CMakeFiles/FilesManager.dir/src/platform_win.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/FilesManager.dir/src/platform_win.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/pablo/Bureau/Files_Manager/src/platform_win.c > CMakeFiles/FilesManager.dir/src/platform_win.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/pablo/Documents/Files_Manager/Files_Manager/src/platform_win.c > CMakeFiles/FilesManager.dir/src/platform_win.c.i
 
 CMakeFiles/FilesManager.dir/src/platform_win.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/FilesManager.dir/src/platform_win.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/pablo/Bureau/Files_Manager/src/platform_win.c -o CMakeFiles/FilesManager.dir/src/platform_win.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/pablo/Documents/Files_Manager/Files_Manager/src/platform_win.c -o CMakeFiles/FilesManager.dir/src/platform_win.c.s
 
 CMakeFiles/FilesManager.dir/src/rules.c.o: CMakeFiles/FilesManager.dir/flags.make
 CMakeFiles/FilesManager.dir/src/rules.c.o: src/rules.c
 CMakeFiles/FilesManager.dir/src/rules.c.o: CMakeFiles/FilesManager.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/pablo/Bureau/Files_Manager/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building C object CMakeFiles/FilesManager.dir/src/rules.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/FilesManager.dir/src/rules.c.o -MF CMakeFiles/FilesManager.dir/src/rules.c.o.d -o CMakeFiles/FilesManager.dir/src/rules.c.o -c /home/pablo/Bureau/Files_Manager/src/rules.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/pablo/Documents/Files_Manager/Files_Manager/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building C object CMakeFiles/FilesManager.dir/src/rules.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/FilesManager.dir/src/rules.c.o -MF CMakeFiles/FilesManager.dir/src/rules.c.o.d -o CMakeFiles/FilesManager.dir/src/rules.c.o -c /home/pablo/Documents/Files_Manager/Files_Manager/src/rules.c
 
 CMakeFiles/FilesManager.dir/src/rules.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/FilesManager.dir/src/rules.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/pablo/Bureau/Files_Manager/src/rules.c > CMakeFiles/FilesManager.dir/src/rules.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/pablo/Documents/Files_Manager/Files_Manager/src/rules.c > CMakeFiles/FilesManager.dir/src/rules.c.i
 
 CMakeFiles/FilesManager.dir/src/rules.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/FilesManager.dir/src/rules.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/pablo/Bureau/Files_Manager/src/rules.c -o CMakeFiles/FilesManager.dir/src/rules.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/pablo/Documents/Files_Manager/Files_Manager/src/rules.c -o CMakeFiles/FilesManager.dir/src/rules.c.s
 
 CMakeFiles/FilesManager.dir/src/search.c.o: CMakeFiles/FilesManager.dir/flags.make
 CMakeFiles/FilesManager.dir/src/search.c.o: src/search.c
 CMakeFiles/FilesManager.dir/src/search.c.o: CMakeFiles/FilesManager.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/pablo/Bureau/Files_Manager/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building C object CMakeFiles/FilesManager.dir/src/search.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/FilesManager.dir/src/search.c.o -MF CMakeFiles/FilesManager.dir/src/search.c.o.d -o CMakeFiles/FilesManager.dir/src/search.c.o -c /home/pablo/Bureau/Files_Manager/src/search.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/pablo/Documents/Files_Manager/Files_Manager/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building C object CMakeFiles/FilesManager.dir/src/search.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/FilesManager.dir/src/search.c.o -MF CMakeFiles/FilesManager.dir/src/search.c.o.d -o CMakeFiles/FilesManager.dir/src/search.c.o -c /home/pablo/Documents/Files_Manager/Files_Manager/src/search.c
 
 CMakeFiles/FilesManager.dir/src/search.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/FilesManager.dir/src/search.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/pablo/Bureau/Files_Manager/src/search.c > CMakeFiles/FilesManager.dir/src/search.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/pablo/Documents/Files_Manager/Files_Manager/src/search.c > CMakeFiles/FilesManager.dir/src/search.c.i
 
 CMakeFiles/FilesManager.dir/src/search.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/FilesManager.dir/src/search.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/pablo/Bureau/Files_Manager/src/search.c -o CMakeFiles/FilesManager.dir/src/search.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/pablo/Documents/Files_Manager/Files_Manager/src/search.c -o CMakeFiles/FilesManager.dir/src/search.c.s
 
 # Object files for target FilesManager
 FilesManager_OBJECTS = \
@@ -221,7 +221,7 @@ FilesManager: CMakeFiles/FilesManager.dir/src/rules.c.o
 FilesManager: CMakeFiles/FilesManager.dir/src/search.c.o
 FilesManager: CMakeFiles/FilesManager.dir/build.make
 FilesManager: CMakeFiles/FilesManager.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/pablo/Bureau/Files_Manager/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Linking C executable FilesManager"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/pablo/Documents/Files_Manager/Files_Manager/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Linking C executable FilesManager"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/FilesManager.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
@@ -233,6 +233,6 @@ CMakeFiles/FilesManager.dir/clean:
 .PHONY : CMakeFiles/FilesManager.dir/clean
 
 CMakeFiles/FilesManager.dir/depend:
-	cd /home/pablo/Bureau/Files_Manager && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/pablo/Bureau/Files_Manager /home/pablo/Bureau/Files_Manager /home/pablo/Bureau/Files_Manager /home/pablo/Bureau/Files_Manager /home/pablo/Bureau/Files_Manager/CMakeFiles/FilesManager.dir/DependInfo.cmake --color=$(COLOR)
+	cd /home/pablo/Documents/Files_Manager/Files_Manager && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/pablo/Documents/Files_Manager/Files_Manager /home/pablo/Documents/Files_Manager/Files_Manager /home/pablo/Documents/Files_Manager/Files_Manager /home/pablo/Documents/Files_Manager/Files_Manager /home/pablo/Documents/Files_Manager/Files_Manager/CMakeFiles/FilesManager.dir/DependInfo.cmake --color=$(COLOR)
 .PHONY : CMakeFiles/FilesManager.dir/depend
 

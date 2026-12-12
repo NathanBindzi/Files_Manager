@@ -1,9 +1,10 @@
 CMakeFiles/FilesManager.dir/src/rules.c.o: \
- /home/pablo/Bureau/Files_Manager/src/rules.c /usr/include/stdc-predef.h \
- /home/pablo/Bureau/Files_Manager/src/../include/rules.h \
- /home/pablo/Bureau/Files_Manager/src/../include/fs_scan.h \
- /home/pablo/Bureau/Files_Manager/src/../include/file_ops.h \
- /home/pablo/Bureau/Files_Manager/src/../include/platform.h \
+ /home/pablo/Documents/Files_Manager/Files_Manager/src/rules.c \
+ /usr/include/stdc-predef.h \
+ /home/pablo/Documents/Files_Manager/Files_Manager/src/../include/rules.h \
+ /home/pablo/Documents/Files_Manager/Files_Manager/src/../include/fs_scan.h \
+ /home/pablo/Documents/Files_Manager/Files_Manager/src/../include/file_ops.h \
+ /home/pablo/Documents/Files_Manager/Files_Manager/src/../include/platform.h \
  /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h /usr/include/time.h \
  /usr/include/features.h /usr/include/features-time64.h \
  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
@@ -26,4 +27,14 @@ CMakeFiles/FilesManager.dir/src/rules.c.o: \
  /usr/include/x86_64-linux-gnu/bits/types/timer_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
- /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h
+ /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
+ /usr/lib/gcc/x86_64-linux-gnu/11/include/limits.h \
+ /usr/lib/gcc/x86_64-linux-gnu/11/include/syslimits.h \
+ /usr/include/limits.h \
+ /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
+ /usr/include/x86_64-linux-gnu/bits/posix1_lim.h \
+ /usr/include/x86_64-linux-gnu/bits/local_lim.h \
+ /usr/include/linux/limits.h \
+ /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h \
+ /usr/include/x86_64-linux-gnu/bits/pthread_stack_min.h \
+ /usr/include/x86_64-linux-gnu/bits/posix2_lim.h

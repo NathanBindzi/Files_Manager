@@ -1,7 +1,7 @@
 CMakeFiles/FilesManager.dir/src/platform_posix.c.o: \
- /home/pablo/Bureau/Files_Manager/src/platform_posix.c \
+ /home/pablo/Documents/Files_Manager/Files_Manager/src/platform_posix.c \
  /usr/include/stdc-predef.h \
- /home/pablo/Bureau/Files_Manager/include/platform.h \
+ /home/pablo/Documents/Files_Manager/Files_Manager/include/platform.h \
  /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h /usr/include/time.h \
  /usr/include/features.h /usr/include/features-time64.h \
  /usr/include/x86_64-linux-gnu/bits/wordsize.h \

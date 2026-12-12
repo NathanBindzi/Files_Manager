@@ -1,5 +1,5 @@
 CMakeFiles/FilesManager.dir/src/file_ops.c.o: \
- /home/pablo/Bureau/Files_Manager/src/file_ops.c \
+ /home/pablo/Documents/Files_Manager/Files_Manager/src/file_ops.c \
  /usr/include/stdc-predef.h /usr/include/stdio.h \
  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
  /usr/include/features.h /usr/include/features-time64.h \
@@ -23,9 +23,9 @@ CMakeFiles/FilesManager.dir/src/file_ops.c.o: \
  /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
  /usr/include/x86_64-linux-gnu/bits/floatn.h \
  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
- /home/pablo/Bureau/Files_Manager/include/file_ops.h \
- /home/pablo/Bureau/Files_Manager/include/platform.h /usr/include/time.h \
- /usr/include/x86_64-linux-gnu/bits/time.h \
+ /home/pablo/Documents/Files_Manager/Files_Manager/include/file_ops.h \
+ /home/pablo/Documents/Files_Manager/Files_Manager/include/platform.h \
+ /usr/include/time.h /usr/include/x86_64-linux-gnu/bits/time.h \
  /usr/include/x86_64-linux-gnu/bits/types/clock_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/time_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h \

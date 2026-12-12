@@ -9,7 +9,7 @@ void cli_run()
 
     while(1)
     {
-        fs_scan_list_current();
+        fs_scan_print_current();
         printf("\nActions disponibles : \n");
         printf("1. ouvrir un dossier \n");
         printf("2. Creer un dossier \n");

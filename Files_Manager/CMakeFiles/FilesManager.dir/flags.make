@@ -4,7 +4,7 @@
 # compile C with /usr/bin/cc
 C_DEFINES = 
 
-C_INCLUDES = -I/home/pablo/Bureau/Files_Manager/include
+C_INCLUDES = -I/home/pablo/Documents/Files_Manager/Files_Manager/include
 
 C_FLAGS = -Wall -Wextra -Wpedantic -std=gnu17
 

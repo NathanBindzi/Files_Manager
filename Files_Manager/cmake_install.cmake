@@ -1,4 +1,4 @@
-# Install script for directory: /home/pablo/Bureau/Files_Manager
+# Install script for directory: /home/pablo/Documents/Files_Manager/Files_Manager
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -50,5 +50,5 @@ endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
-file(WRITE "/home/pablo/Bureau/Files_Manager/${CMAKE_INSTALL_MANIFEST}"
+file(WRITE "/home/pablo/Documents/Files_Manager/Files_Manager/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")

@@ -1,6 +1,6 @@
 CMakeFiles/FilesManager.dir/src/cli.c.o: \
- /home/pablo/Bureau/Files_Manager/src/cli.c /usr/include/stdc-predef.h \
- /usr/include/stdio.h \
+ /home/pablo/Documents/Files_Manager/Files_Manager/src/cli.c \
+ /usr/include/stdc-predef.h /usr/include/stdio.h \
  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
  /usr/include/features.h /usr/include/features-time64.h \
  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
@@ -23,11 +23,11 @@ CMakeFiles/FilesManager.dir/src/cli.c.o: \
  /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
  /usr/include/x86_64-linux-gnu/bits/floatn.h \
  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
- /home/pablo/Bureau/Files_Manager/include/cli.h \
- /home/pablo/Bureau/Files_Manager/include/fs_scan.h \
- /home/pablo/Bureau/Files_Manager/include/file_ops.h \
- /home/pablo/Bureau/Files_Manager/include/platform.h /usr/include/time.h \
- /usr/include/x86_64-linux-gnu/bits/time.h \
+ /home/pablo/Documents/Files_Manager/Files_Manager/include/cli.h \
+ /home/pablo/Documents/Files_Manager/Files_Manager/include/fs_scan.h \
+ /home/pablo/Documents/Files_Manager/Files_Manager/include/file_ops.h \
+ /home/pablo/Documents/Files_Manager/Files_Manager/include/platform.h \
+ /usr/include/time.h /usr/include/x86_64-linux-gnu/bits/time.h \
  /usr/include/x86_64-linux-gnu/bits/types/clock_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/time_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h \
@@ -39,4 +39,12 @@ CMakeFiles/FilesManager.dir/src/cli.c.o: \
  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
- /home/pablo/Bureau/Files_Manager/include/file_ops.h
+ /usr/lib/gcc/x86_64-linux-gnu/11/include/limits.h \
+ /usr/lib/gcc/x86_64-linux-gnu/11/include/syslimits.h \
+ /usr/include/limits.h /usr/include/x86_64-linux-gnu/bits/posix1_lim.h \
+ /usr/include/x86_64-linux-gnu/bits/local_lim.h \
+ /usr/include/linux/limits.h \
+ /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h \
+ /usr/include/x86_64-linux-gnu/bits/pthread_stack_min.h \
+ /usr/include/x86_64-linux-gnu/bits/posix2_lim.h \
+ /home/pablo/Documents/Files_Manager/Files_Manager/include/file_ops.h
