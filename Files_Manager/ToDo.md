@@ -1,6 +1,6 @@
 THEME : 
     
-    DEVELOPPEMENT D'UN GESTIONNAIRE INTELLIGENT DE FICHIER : Concevoir une application permettant de gerer automatiquement les fichiers et dossiers d'un ordinateur. Le systeme devra assurer la creation, la copie, le deplacement, la suppression, la recherche et le classement des fichiers selon differents criteres.
+DEVELOPPEMENT D'UN GESTIONNAIRE INTELLIGENT DE FICHIER : Concevoir une application permettant de gerer automatiquement les fichiers et dossiers d'un ordinateur. Le systeme devra assurer la creation, la copie, le deplacement, la suppression, la recherche et le classement des fichiers selon differents criteres.
 
 
 NB : Pour le moment, l'architecture globale est deja definie, il ya deja un navigateur entre les differents dossier (ressencement via fs_san), on peut creer un fichier et un dossier, le deplacement et le renommage est deja possible, la suppression n'est possible que sur les fichiers et dossiers vides. 
