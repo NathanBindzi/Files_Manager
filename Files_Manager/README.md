@@ -1,5 +1,6 @@
 # GESTIONNAIRE INTELLIGENT DE FICHIERS EN C
-    FilesManager est un programmes qui permet d'explorer et de gere les fichiers et dossiers sur Windows, Linux et MacOS. Ce qui le rends intelligent c'est l'automatisation de certaines taches comme le tri, la classification des fichiers et tout ca selon differents criteres, etc.
+
+FilesManager est un programmes qui permet d'explorer et de gere les fichiers et dossiers sur Windows, Linux et MacOS. Ce qui le rends intelligent c'est l'automatisation de certaines taches comme le tri, la classification des fichiers et tout ca selon differents criteres, etc.
 
 *** pre-requis ***
 1. Un compilateur (gcc, clang)
