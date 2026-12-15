@@ -85,9 +85,53 @@ int platform_mkdir(const char *path)
     return mkdir(path, 0755);
 }
 
-int platform_rmdir(const char *path)
+int platform_rmdir(const char *chemin)
 {
-    return rmdir(path);
+    DIR *dir = opendir(chemin);
+    if (!dir) {
+        perror("Erreur opendir");
+        return -1;
+    }
+
+    struct dirent *entree;
+    char sous_chemin[PLATFORM_PATH_MAX];
+
+    while ((entree = readdir(dir)) != NULL) {
+        if (strcmp(entree->d_name, ".") == 0 || strcmp(entree->d_name, "..") == 0) {
+            continue;
+        }
+
+        snprintf(sous_chemin, sizeof(sous_chemin), "%s/%s", chemin, entree->d_name);
+
+        struct stat st;
+        if (lstat(sous_chemin, &st) != 0) {
+            perror("Erreur lstat");
+            closedir(dir);
+            return -1;
+        }
+
+        if (S_ISDIR(st.st_mode)) {
+            if (platform_rmdir(sous_chemin) != 0) {
+                closedir(dir);
+                return -1;
+            }
+        } else {
+            if (unlink(sous_chemin) != 0) {
+                perror("Erreur unlink");
+                closedir(dir);
+                return -1;
+            }
+        }
+    }
+
+    closedir(dir);
+
+    if (rmdir(chemin) != 0) {
+        perror("Erreur rmdir");
+        return -1;
+    }
+
+    return 0;
 }
 
 int platform_remove(const char *path)

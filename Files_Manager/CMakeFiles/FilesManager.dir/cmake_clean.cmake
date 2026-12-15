@@ -1,4 +1,6 @@
 file(REMOVE_RECURSE
+  "CMakeFiles/FilesManager.dir/src/classify.c.o"
+  "CMakeFiles/FilesManager.dir/src/classify.c.o.d"
   "CMakeFiles/FilesManager.dir/src/cli.c.o"
   "CMakeFiles/FilesManager.dir/src/cli.c.o.d"
   "CMakeFiles/FilesManager.dir/src/file_ops.c.o"

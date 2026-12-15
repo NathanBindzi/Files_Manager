@@ -8,6 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
+  "/home/pablo/Documents/Files_Manager/Files_Manager/src/classify.c" "CMakeFiles/FilesManager.dir/src/classify.c.o" "gcc" "CMakeFiles/FilesManager.dir/src/classify.c.o.d"
   "/home/pablo/Documents/Files_Manager/Files_Manager/src/cli.c" "CMakeFiles/FilesManager.dir/src/cli.c.o" "gcc" "CMakeFiles/FilesManager.dir/src/cli.c.o.d"
   "/home/pablo/Documents/Files_Manager/Files_Manager/src/file_ops.c" "CMakeFiles/FilesManager.dir/src/file_ops.c.o" "gcc" "CMakeFiles/FilesManager.dir/src/file_ops.c.o.d"
   "/home/pablo/Documents/Files_Manager/Files_Manager/src/fs_scan.c" "CMakeFiles/FilesManager.dir/src/fs_scan.c.o" "gcc" "CMakeFiles/FilesManager.dir/src/fs_scan.c.o.d"

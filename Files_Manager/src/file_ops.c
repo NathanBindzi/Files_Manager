@@ -2,24 +2,18 @@
 #include "file_ops.h"
 #include "platform.h"
 
-void fo_change_dir()
+// chemin PLATFORM_PATH_MAX
+void fo_change_dir(const char *chemin)
 {
-    char chemin[PLATFORM_PATH_MAX];
-    printf("Entrez le nom du dossier (ou '..' pour revenir en arriere) : ");
-    scanf("%255s", chemin);
-
     if(platform_chdir(chemin) != 0)
     {
         perror("Impossoble d'acceder au dossier");
     }
 }
 
-void fo_create_dir()
+// nom 256
+void fo_create_dir(const char *nom)
 {
-    char nom[256];
-    printf("Nom du nouveau dossier : ");
-    scanf("%255s", nom);
-
     if(platform_mkdir(nom) == 0)
     {
         printf("Dossier '%s' cree avec succes.\n", nom);
@@ -30,12 +24,9 @@ void fo_create_dir()
     }
 }
 
-void fo_create_file()
+// nom 256
+void fo_create_file(const char *nom)
 {
-    char nom[256];
-    printf("Nom du nouveau fichier : ");
-    scanf("%255s", nom);
-
     FILE *f = fopen(nom, "w");
     if(f != NULL)
     {
@@ -48,12 +39,10 @@ void fo_create_file()
     }
 }
 
-void fo_delete()
+// nom 256
+void fo_delete(const char *nom)
 {
-    char nom[256];
     FileInfo info;
-    printf("Nom du fichier ou dossier vide a supprimer : ");
-    scanf("%255s", nom);
 
     if(platform_stat(nom, &info) != 0)
     {
@@ -85,23 +74,137 @@ void fo_delete()
     }
 }
 
-void fo_rename()
+// ancien et nouveau 256
+void fo_rename(const char *ancien, const char *nouveau)
 {
-    char ancien[256], nouveau[256];
-    printf("Nom actuel : ");
-    scanf("%255s", ancien);
-    printf("Nouveau nom : ");
-    scanf("%255s", nouveau);
-
     if(platform_rename(ancien, nouveau) == 0)
     {
-        printf("Element renomer avec succes.\n");
+        printf("Element renomer/deplacer avec succes.\n");
     }
     else
     {
         perror("Error lors du renommage");
     }
 }
+
+int fo_copy_file(const char *src_path, const char *dst_path) {
+    FILE *src = fopen(src_path, "rb");
+    if (!src) {
+        perror("Erreur ouverture source");
+        return -1;
+    }
+
+    FILE *dst = fopen(dst_path, "wb");
+    if (!dst) {
+        perror("Erreur ouverture destination");
+        fclose(src);
+        return -1;
+    }
+
+    unsigned char buffer[4096];
+    size_t lus;
+    while ((lus = fread(buffer, 1, sizeof(buffer), src)) > 0) {
+        if (fwrite(buffer, 1, lus, dst) != lus) {
+            perror("Erreur écriture destination");
+            fclose(src);
+            fclose(dst);
+            return -1;
+        }
+    }
+
+    fclose(src);
+    fclose(dst);
+    return 0;
+}
+
+int fo_copy_dir(const char *src_dir, const char *dst_dir) {
+    struct stat st;
+    if (stat(src_dir, &st) != 0 || !S_ISDIR(st.st_mode)) {
+        perror("Source invalide");
+        return -1;
+    }
+
+    if (mkdir(dst_dir, st.st_mode) != 0 && errno != EEXIST) {
+        perror("Erreur mkdir");
+        return -1;
+    }
+
+    DIR *dir = opendir(src_dir);
+    if (!dir) {
+        perror("Erreur opendir");
+        return -1;
+    }
+
+    struct dirent *entree;
+    char chemin_src[1024];
+    char chemin_dst[1024];
+
+    while ((entree = readdir(dir)) != NULL) {
+        if (strcmp(entree->d_name, ".") == 0 || strcmp(entree->d_name, "..") == 0) {
+            continue;
+        }
+
+        snprintf(chemin_src, sizeof(chemin_src), "%s/%s", src_dir, entree->d_name);
+        snprintf(chemin_dst, sizeof(chemin_dst), "%s/%s", dst_dir, entree->d_name);
+
+        if (stat(chemin_src, &st) != 0) {
+            perror("Erreur stat");
+            closedir(dir);
+            return -1;
+        }
+
+        if (S_ISDIR(st.st_mode)) {
+            if (fo_copy_dir(chemin_src, chemin_dst) != 0) {
+                closedir(dir);
+                return -1;
+            }
+        } else {
+            if (fo_copy_file(chemin_src, chemin_dst) != 0) {
+                closedir(dir);
+                return -1;
+            }
+        }
+    }
+
+    closedir(dir);
+    return 0;
+}
+
+#include <SDL3/SDL.h>
+
+void fo_open_file(const char *chemin)
+{
+    if (!chemin || !*chemin) return;
+
+    char url[PLATFORM_PATH_MAX * 2];
+    size_t pos = 0;
+
+    /* Prefixage en URL locale (file:///home/... sur Linux, file:///C:/... sur Windows) */
+    if (chemin[0] == '/') {
+        pos = (size_t)snprintf(url, sizeof(url), "file://");
+    } else {
+        pos = (size_t)snprintf(url, sizeof(url), "file:///");
+    }
+
+    for (size_t i = 0; chemin[i] != '\0' && pos + 4 < sizeof(url); i++) {
+        unsigned char c = (unsigned char)chemin[i];
+        if (c == '\\') {
+            url[pos++] = '/';
+        } else if (c == ' ') {
+            url[pos++] = '%';
+            url[pos++] = '2';
+            url[pos++] = '0';
+        } else {
+            url[pos++] = (char)c;
+        }
+    }
+    url[pos] = '\0';
+
+    if (!SDL_OpenURL(url)) {
+        fprintf(stderr, "Impossible d'ouvrir le fichier '%s' : %s\n", chemin, SDL_GetError());
+    }
+}
+
 
 
 

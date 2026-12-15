@@ -6,5 +6,5 @@ C_DEFINES =
 
 C_INCLUDES = -I/home/pablo/Documents/Files_Manager/Files_Manager/include
 
-C_FLAGS = -Wall -Wextra -Wpedantic -std=gnu17
+C_FLAGS = -lSDL3_image -lSDL3 -lm -Wall -Wextra -Wpedantic -std=gnu17
 

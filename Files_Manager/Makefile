@@ -129,6 +129,30 @@ FilesManager/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/FilesManager.dir/build.make CMakeFiles/FilesManager.dir/build
 .PHONY : FilesManager/fast
 
+src/classify.o: src/classify.c.o
+.PHONY : src/classify.o
+
+# target to build an object file
+src/classify.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/FilesManager.dir/build.make CMakeFiles/FilesManager.dir/src/classify.c.o
+.PHONY : src/classify.c.o
+
+src/classify.i: src/classify.c.i
+.PHONY : src/classify.i
+
+# target to preprocess a source file
+src/classify.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/FilesManager.dir/build.make CMakeFiles/FilesManager.dir/src/classify.c.i
+.PHONY : src/classify.c.i
+
+src/classify.s: src/classify.c.s
+.PHONY : src/classify.s
+
+# target to generate assembly for a file
+src/classify.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/FilesManager.dir/build.make CMakeFiles/FilesManager.dir/src/classify.c.s
+.PHONY : src/classify.c.s
+
 src/cli.o: src/cli.c.o
 .PHONY : src/cli.o
 
@@ -354,6 +378,9 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... FilesManager"
+	@echo "... src/classify.o"
+	@echo "... src/classify.i"
+	@echo "... src/classify.s"
 	@echo "... src/cli.o"
 	@echo "... src/cli.i"
 	@echo "... src/cli.s"
