@@ -3,13 +3,21 @@
 FilesManager est un programmes qui permet d'explorer et de gere les fichiers et dossiers sur Windows, Linux et MacOS. Ce qui le rends intelligent c'est l'automatisation de certaines taches comme le tri, la classification des fichiers et tout ca selon differents criteres, etc.
 
 *** pre-requis ***
-1. Un compilateur (gcc, clang)
+1. Un compilateur (gcc)
 2. CMake
 
 *** Compilation et execution ***
 1. Ouvrir votre terminale
 2. Naviguer jusqu'a la racine de projet 
 3. Compiler le projet avec Cmake
+
+*** Windows ***
+```bash
+cmake -S . -B build -G Ninja
+cmake --build build
+```
+
+*** Linux ***
 ``` bash
 cmake .
 make
@@ -40,6 +48,7 @@ make
         |_ search.c             fonctions de recherche
     |_ CMakeLists.txt           fichier de build
     |_ README.md                fichier readme
-    |_ ToDo.md                  Team instructions
 ```
+   
+
    
