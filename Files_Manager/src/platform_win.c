@@ -1,118 +1,171 @@
-#ifdef _WIN32
-    #define CLEAR_SCREEN() system("cls")
+#include "platform.h"
 
-    #include "platform.h"
-    #include <windows.h>
-    #include <direct.h>
-    #include <sys/stat.h>
-    #include <stdio.h>
-    #include <stdlib.h>
-    #include <string.h>
+#include <windows.h>
+#include <direct.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
 
-    struct PlatformDir
+struct PlatformDir
+{
+    HANDLE handle;
+    WIN32_FIND_DATAA find_data;
+    int first_read;
+};
+
+static time_t filetime_to_time_t(const FILETIME *ft)
+{
+    ULARGE_INTEGER u;
+    u.LowPart = ft->dwLowDateTime;
+    u.HighPart = ft->dwHighDateTime;
+
+    if(u.QuadPart < 116444736000000000ULL) return 0;
+    return (time_t)((u.QuadPart - 116444736000000000ULL) / 10000000ULL);
+}
+
+int platform_getcwd(char *buf, size_t size)
+{
+    return _getcwd(buf, (int)size) != NULL ? 0 : -1;
+}
+
+int platform_chdir(const char *path)
+{
+    return _chdir(path);
+}
+
+PlatformDir *platform_opendir(const char *path)
+{
+    char search_path[PLATFORM_PATH_MAX];
+    int n = snprintf(search_path, sizeof(search_path), "%s\\*", path);
+    if(n < 0 || (size_t)n >= sizeof(search_path)) return NULL;
+
+    PlatformDir *pdir = malloc(sizeof(PlatformDir));
+    if(!pdir) return NULL;
+
+    pdir->handle = FindFirstFileA(search_path, &pdir->find_data);
+    if(pdir->handle == INVALID_HANDLE_VALUE)
     {
-        HANDLE handle;
-        WIN32_FIND_DATAA find_data;
-        int first_read;
-    };
-
-    int platform_getcwd(char *buf, size_t size)
-    {
-        return _getcwd(buf, (int)size) != NULL ? 0 : -1;
+        free(pdir);
+        return NULL;
     }
 
+    pdir->first_read = 1;
+    return pdir;
+}
 
-    int platform_chdir(const char *path)
+int platform_readdir(PlatformDir *dir, FileInfo *info)
+{
+    if(!dir || !info) return -1;
+
+    if(dir->first_read)
     {
-        return _chdir(path);
+        dir->first_read = 0;
     }
-
-    PlatformDir *platform_opendir(const char *path)
+    else
     {
-        char search_path[PLATFORM_PATH_MAX];
-        snprintf(search_path, sizeof(search_path), "%s\\*", path);
-
-        PlatformDir *pdir = malloc(size(PlatformDir));
-        if(!pdir) return NULL;
-
-        pdir->handle = FindFisrtFileA(search_path, &pdir->find_data);
-        if(pdir->handle == INVALID_HANDLE_VALUE)
+        if(!FindNextFileA(dir->handle, &dir->find_data))
         {
-            free(dir);
-            return NULL;
+            return 0;
         }
-
-        pdir->first_read = 1;
-        return pdir;
     }
 
-    int platform_readdir(PlatformDir *dir, FileInfo *info)
-    {
-        if(!dir || !info) return -1;
+    strncpy(info->name, dir->find_data.cFileName, sizeof(info->name) - 1);
+    info->name[sizeof(info->name) - 1] = '\0';
+    info->is_dir = (dir->find_data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) != 0;
 
-        if(dir->first_read)
+    ULARGE_INTEGER filesize;
+    filesize.LowPart = dir->find_data.nFileSizeLow;
+    filesize.HighPart = dir->find_data.nFileSizeHigh;
+    info->size = (long)filesize.QuadPart;
+    info->mtime = filetime_to_time_t(&dir->find_data.ftLastWriteTime);
+    return 1;
+}
+
+void platform_closedir(PlatformDir *dir)
+{
+    if(dir)
+    {
+        FindClose(dir->handle);
+        free(dir);
+    }
+}
+
+int platform_stat(const char *path, FileInfo *info)
+{
+    struct _stat64 st;
+    if(_stat64(path, &st) != 0) return -1;
+
+    info->is_dir = (st.st_mode & _S_IFDIR) != 0;
+    info->size = (long)st.st_size;
+    info->mtime = (time_t)st.st_mtime;
+    return 0;
+}
+
+int platform_mkdir(const char *path)
+{
+    return _mkdir(path);
+}
+
+/* Suppression récursive, comme la version POSIX */
+int platform_rmdir(const char *path)
+{
+    char search_path[PLATFORM_PATH_MAX];
+    int n = snprintf(search_path, sizeof(search_path), "%s\\*", path);
+    if(n < 0 || (size_t)n >= sizeof(search_path)) return -1;
+
+    WIN32_FIND_DATAA fd;
+    HANDLE h = FindFirstFileA(search_path, &fd);
+    if(h == INVALID_HANDLE_VALUE) return -1;
+
+    int ret = 0;
+    do
+    {
+        if(strcmp(fd.cFileName, ".") == 0 || strcmp(fd.cFileName, "..") == 0)
+            continue;
+
+        char sub[PLATFORM_PATH_MAX];
+        n = snprintf(sub, sizeof(sub), "%s\\%s", path, fd.cFileName);
+        if(n < 0 || (size_t)n >= sizeof(sub)) { ret = -1; break; }
+
+        if(fd.dwFileAttributes & FILE_ATTRIBUTE_READONLY)
+            SetFileAttributesA(sub, fd.dwFileAttributes & ~FILE_ATTRIBUTE_READONLY);
+
+        if(fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
         {
-            dir->first_read = 0;
-        }
-        else
-        {
-            if(!FindNextFileA(dir->handle, &dir->find_data))
+            if(fd.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT)
             {
-                return 0;
+                /* lien/jonction : on supprime le lien, pas son contenu */
+                if(!RemoveDirectoryA(sub)) { ret = -1; break; }
+            }
+            else if(platform_rmdir(sub) != 0)
+            {
+                ret = -1;
+                break;
             }
         }
-
-        strncpy(info->name, dir->find_data.cFileName, sizeof(info->name) -1);
-        info->name[sizeof(info->name) - 1] = '\0';
-        info->is_dir = (dir->find_data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) != 0;
-
-        LARGE_INTEGER filesize;
-        filesize.LowPart = dir->find_data.nFileSizeLow;
-        filesize.HighPart = dir->find_data.nFileSizeHigh;
-        info->size = (long)filesize.QuadPart;
-        return 1;
-    }
-
-    void platform_closedir(PlatformDir *dir)
-    {
-        if(dir)
+        else if(!DeleteFileA(sub))
         {
-            FindClose(dir->handle);
-            free(dir);
+            ret = -1;
+            break;
         }
-    }
+    } while(FindNextFileA(h, &fd));
 
-    int platform_stat(const char *path, FileInfo *info)
-    {
-        struct stat st;
-        if(_stat(path, &st) != 0) return -1;
+    FindClose(h);
+    if(ret != 0) return -1;
 
-        info->is_dir = (st.st_mode & S_IFDIR) != 0;
-        info->size = (long)st.st_size;
-        info->mtime = st.st_mtime;
-        return 0;
-    }
+    return RemoveDirectoryA(path) ? 0 : -1;
+}
 
-    int platform_mkdir(const char *path)
-    {
-        return _mkdir(path);
-    }
+int platform_remove(const char *path)
+{
+    return remove(path);
+}
 
-    int platform_rmdir(const char *path)
-    {
-        return _rmdir(path);
-    }
-
-    int platform_remove(const char *path)
-    {
-        return remove(path);
-    }
-
-    int platform_rename(const char *old_path, const char *new_path)
-    {
-        return rename(old_path, new_path);
-    }
-#else
-    #define CLEAR_SCREEN() system("clear")
-
-#endif
+int platform_rename(const char *old_path, const char *new_path)
+{
+    return MoveFileExA(old_path, new_path,
+                       MOVEFILE_REPLACE_EXISTING | MOVEFILE_COPY_ALLOWED) ? 0 : -1;
+}
