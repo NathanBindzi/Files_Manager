@@ -124,7 +124,7 @@ int fo_copy_dir(const char *src_dir, const char *dst_dir) {
         return -1;
     }
 
-    if (mkdir(dst_dir, st.st_mode) != 0 && errno != EEXIST) {
+    if (platform_mkdir(dst_dir) != 0 && errno != EEXIST) {
         perror("Erreur mkdir");
         return -1;
     }
@@ -204,7 +204,3 @@ void fo_open_file(const char *chemin)
         fprintf(stderr, "Impossible d'ouvrir le fichier '%s' : %s\n", chemin, SDL_GetError());
     }
 }
-
-
-
-
