@@ -143,3 +143,59 @@ int platform_rename(const char *old_path, const char *new_path)
 {
     return rename(old_path, new_path);
 }
+
+int platform_list_drives(char drives[][PLATFORM_PATH_MAX], int max_drives)
+{
+    if (!drives || max_drives <= 0) return 0;
+    int count = 0;
+
+    /* 1. Racine du systeme */
+    snprintf(drives[count++], PLATFORM_PATH_MAX, "/");
+
+    /* 2. Dossier personnel (HOME) */
+    const char *home = getenv("HOME");
+    if (home && home[0] != '\0' && count < max_drives) {
+        snprintf(drives[count++], PLATFORM_PATH_MAX, "%s", home);
+    }
+
+    /* 3. Partitions et disques externes montes dans /proc/mounts */
+    FILE *f = fopen("/proc/mounts", "r");
+    if (f) {
+        char dev[256], mnt[PLATFORM_PATH_MAX], fstype[64];
+        while (count < max_drives && fscanf(f, "%255s %4095s %63s %*[^\n]\n", dev, mnt, fstype) == 3) {
+            /* Filtre les points de montage utilisateur (/media, /mnt, /run/media) */
+            if (strncmp(mnt, "/media/", 7) == 0 ||
+                strncmp(mnt, "/mnt/", 5) == 0 ||
+                strncmp(mnt, "/run/media/", 11) == 0) {
+
+                /* Decodage des espaces encodes en \040 par /proc/mounts */
+                char clean_mnt[PLATFORM_PATH_MAX];
+                size_t j = 0;
+                for (size_t i = 0; mnt[i] != '\0' && j + 1 < sizeof(clean_mnt); i++) {
+                    if (mnt[i] == '\\' && mnt[i+1] == '0' && mnt[i+2] == '4' && mnt[i+3] == '0') {
+                        clean_mnt[j++] = ' ';
+                        i += 3;
+                    } else {
+                        clean_mnt[j++] = mnt[i];
+                    }
+                }
+                clean_mnt[j] = '\0';
+
+                /* Evite les doublons */
+                int exists = 0;
+                for (int k = 0; k < count; k++) {
+                    if (strcmp(drives[k], clean_mnt) == 0) {
+                        exists = 1;
+                        break;
+                    }
+                }
+                if (!exists) {
+                    snprintf(drives[count++], PLATFORM_PATH_MAX, "%s", clean_mnt);
+                }
+            }
+        }
+        fclose(f);
+    }
+
+    return count;
+}
