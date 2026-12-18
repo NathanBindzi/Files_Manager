@@ -37,7 +37,8 @@ typedef enum {
     POPUP_NEW_FILE,
     POPUP_RENAME,
     POPUP_DELETE,
-    POPUP_CLASSIFY
+    POPUP_CLASSIFY,
+    POPUP_DRIVES
 } PopupType;
 
 void cli_run();
