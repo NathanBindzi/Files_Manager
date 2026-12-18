@@ -169,3 +169,17 @@ int platform_rename(const char *old_path, const char *new_path)
     return MoveFileExA(old_path, new_path,
                        MOVEFILE_REPLACE_EXISTING | MOVEFILE_COPY_ALLOWED) ? 0 : -1;
 }
+
+int platform_list_drives(char drives[][PLATFORM_PATH_MAX], int max_drives)
+{
+    if (!drives || max_drives <= 0) return 0;
+    int count = 0;
+    DWORD mask = GetLogicalDrives();
+
+    for (int i = 0; i < 26 && count < max_drives; i++) {
+        if (mask & (1 << i)) {
+            snprintf(drives[count++], PLATFORM_PATH_MAX, "%c:\\", 'A' + i);
+        }
+    }
+    return count;
+}
