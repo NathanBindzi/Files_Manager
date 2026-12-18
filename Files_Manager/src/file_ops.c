@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <errno.h>
 #include "file_ops.h"
 #include "platform.h"
 
@@ -74,18 +75,39 @@ void fo_delete(const char *nom)
     }
 }
 
-// ancien et nouveau 256
 void fo_rename(const char *ancien, const char *nouveau)
 {
-    if(platform_rename(ancien, nouveau) == 0)
-    {
-        printf("Element renomer/deplacer avec succes.\n");
+    /* 1. Tentative rapide sur la meme partition */
+    if (platform_rename(ancien, nouveau) == 0) {
+        printf("Element renomme/deplace avec succes.\n");
+        return;
     }
-    else
-    {
-        perror("Error lors du renommage");
+
+    /* 2. Repli inter-disques (ex. C:\ vers E:\) : Copie + Suppression */
+    FileInfo info;
+    if (platform_stat(ancien, &info) != 0) {
+        fprintf(stderr, "Erreur : source introuvable (%s)\n", ancien);
+        return;
+    }
+
+    /* Evite d'ecraser un element deja existant si rename a echoue pour cette raison */
+    FileInfo dst_check;
+    if (platform_stat(nouveau, &dst_check) == 0) {
+        fprintf(stderr, "Erreur : la destination existe deja (%s)\n", nouveau);
+        return;
+    }
+
+    int copy_res = info.is_dir ? fo_copy_dir(ancien, nouveau)
+                               : fo_copy_file(ancien, nouveau);
+
+    if (copy_res == 0) {
+        fo_delete(ancien);
+        printf("Element deplace entre partitions avec succes.\n");
+    } else {
+        fprintf(stderr, "Erreur lors du deplacement inter-partitions de '%s' vers '%s'.\n", ancien, nouveau);
     }
 }
+
 
 int fo_copy_file(const char *src_path, const char *dst_path) {
     FILE *src = fopen(src_path, "rb");
