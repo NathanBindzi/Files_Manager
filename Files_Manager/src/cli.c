@@ -283,6 +283,9 @@ void cli_run(void)
     int rule_pattern_len = 0;
     char rule_dest_buf[128] = { 0 };
     int rule_dest_len = 0;
+    char drives_list[16][PLATFORM_PATH_MAX];
+    int drives_count = 0;
+
 
     refresh_directory(&list, current_path, sizeof(current_path), &selected_index);
 
@@ -397,13 +400,25 @@ void cli_run(void)
         /* 2. Interface */
         if (nk_begin(&ctx, "Explorateur", nk_rect(0, 0, (float)win_w, (float)win_h),
                      NK_WINDOW_BORDER | NK_WINDOW_TITLE)) {
-
-            /* Barre d'adresse */
-            nk_layout_row_dynamic(&ctx, 22, 1);
-            nk_labelf(&ctx, NK_TEXT_LEFT, "Chemin : %s", current_path);
-
-            /* Barre d'outils (10 boutons d'action + espace + barre de recherche) */
+            
             int allow_tooltip = (active_popup == POPUP_NONE);
+
+            /* Barre d'adresse + bouton Disques */
+            float path_w = (float)(win_w - 115);
+            if (path_w < 100.0f) path_w = 100.0f;
+
+            nk_layout_row_begin(&ctx, NK_STATIC, 24, 2);
+            nk_layout_row_push(&ctx, 80);
+            if (allow_tooltip && nk_widget_is_hovered(&ctx)) {
+                nk_tooltip(&ctx, "Changer de disque ou partition");
+            }
+            if (nk_button_label_styled(&ctx, &style_toolbar, "Disques")) {
+                drives_count = platform_list_drives(drives_list, 16);
+                active_popup = POPUP_DRIVES;
+            }
+            nk_layout_row_push(&ctx, path_w);
+            nk_labelf(&ctx, NK_TEXT_LEFT, "Chemin : %s", current_path);
+            nk_layout_row_end(&ctx);
 
             /* Calcul de la liste affichee (filtree si une recherche est saisie, sinon complete) */
             FileList filtered_list = { .items = NULL, .count = 0, .capacity = 0 };
@@ -711,8 +726,8 @@ void cli_run(void)
 
             /* ---------- Popups modales (Creation / Renommage / Suppression / Classement) ---------- */
             if (active_popup != POPUP_NONE) {
-                float pop_w = (active_popup == POPUP_CLASSIFY) ? 460.0f : 400.0f;
-                float pop_h = (active_popup == POPUP_CLASSIFY) ? 270.0f : 150.0f;
+                float pop_w = (active_popup == POPUP_CLASSIFY || active_popup == POPUP_DRIVES) ? 460.0f : 400.0f;
+                float pop_h = (active_popup == POPUP_CLASSIFY) ? 270.0f : (active_popup == POPUP_DRIVES)   ? 260.0f : 150.0f;
                 struct nk_rect popup_bounds = nk_rect((win_w - pop_w) / 2.0f, (win_h - pop_h) / 2.0f, pop_w, pop_h);
 
                 const char *title = "Action";
@@ -721,6 +736,7 @@ void cli_run(void)
                 if (active_popup == POPUP_RENAME)   title = "Renommer";
                 if (active_popup == POPUP_DELETE)   title = "Confirmer la suppression";
                 if (active_popup == POPUP_CLASSIFY) title = "Ranger / Classifier les fichiers";
+                if (active_popup == POPUP_DRIVES)   title = "Disques et partitions";
 
                 if (nk_popup_begin(&ctx, NK_POPUP_STATIC, title, NK_WINDOW_BORDER | NK_WINDOW_TITLE, popup_bounds)) {
                     if (active_popup == POPUP_DELETE) {
@@ -799,6 +815,39 @@ void cli_run(void)
                             nk_popup_close(&ctx);
                         }
                         if (nk_button_label_styled(&ctx, &style_toolbar, "Fermer")) {
+                            active_popup = POPUP_NONE;
+                            nk_popup_close(&ctx);
+                        }
+                    } else if (active_popup == POPUP_DRIVES) {
+                        int close_popup = 0;
+
+                        nk_layout_row_dynamic(&ctx, 22, 1);
+                        nk_label(&ctx, "Selectionnez un lecteur ou point de montage :", NK_TEXT_LEFT);
+
+                        nk_layout_row_dynamic(&ctx, 150, 1);
+                        if (nk_group_begin(&ctx, "ListeDisques", NK_WINDOW_BORDER)) {
+                            nk_layout_row_dynamic(&ctx, 28, 1);
+                            for (int d = 0; d < drives_count; d++) {
+                                if (nk_button_label_styled(&ctx, &style_dir, drives_list[d])) {
+                                    fo_change_dir(drives_list[d]);
+                                    search_buf[0] = '\0';
+                                    search_len = 0;
+                                    refresh_directory(&list, current_path, sizeof(current_path), &selected_index);
+                                    last_clicked_index = -1;
+                                    snprintf(status_msg, sizeof(status_msg), "Disque ouvert : %s", drives_list[d]);
+                                    close_popup = 1;
+                                    break;
+                                }
+                            }
+                            nk_group_end(&ctx);
+                        }
+
+                        nk_layout_row_dynamic(&ctx, 30, 1);
+                        if (nk_button_label_styled(&ctx, &style_toolbar, "Fermer")) {
+                            close_popup = 1;
+                        }
+
+                        if (close_popup) {
                             active_popup = POPUP_NONE;
                             nk_popup_close(&ctx);
                         }
