@@ -31,5 +31,7 @@ int platform_mkdir(const char *path);
 int platform_rmdir(const char *path);
 int platform_remove(const char *path);
 int platform_rename(const char *old_path, const char *new_path);
+int platform_list_drives(char drives[][PLATFORM_PATH_MAX], int max_drives);
+
 
 #endif 
